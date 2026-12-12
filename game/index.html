@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Firefly — a maze that remembers your light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brandGlow"></span>
+      <div>
+        <h1>THE LAST FIREFLY</h1>
+        <p>A maze that remembers your light.</p>
+      </div>
+    </div>
+    <div id="levelBadge">LEVEL <strong id="levelNow">1</strong> / 3 · <span id="levelName">First Glow</span></div>
+  </header>
+
+  <main id="stage">
+    <section id="boardWrap">
+      <canvas id="gameCanvas" width="810" height="570"></canvas>
+      <div id="overlay" hidden>
+        <div id="overlayCard">
+          <div id="overlayKicker">THE HEART OF THE OLD TREE</div>
+          <h2 id="overlayTitle">FOREST RESTORED!</h2>
+          <div id="stars">★★★</div>
+          <div id="overlayStats"></div>
+          <button id="overlayButton" type="button">NEXT MAZE →</button>
+        </div>
+      </div>
+      <div id="pausedTag" hidden>PAUSED — press ESC to keep glowing</div>
+    </section>
+
+    <aside id="panel">
+      <div class="stat"><span class="statLabel">TIME</span><strong id="timer">0:00.0</strong></div>
+      <div class="stat"><span class="statLabel">STEPS</span><strong id="steps">0</strong></div>
+      <div class="stat">
+        <span class="statLabel">MAP FILLED</span><strong id="exploration">0%</strong>
+        <div id="mapBar"><div id="mapFill"></div></div>
+      </div>
+      <div class="stat"><span class="statLabel">MOON DEW</span><strong id="dew">○ ○ ○</strong></div>
+      <div id="goal">
+        <h3>YOUR QUEST</h3>
+        <p>Guide the last firefly through the dark forest to the <b>golden heart</b> of the old tree. Every path you walk stays lit on the map.</p>
+        <ul id="legend">
+          <li><i class="dot dotPlayer"></i> You, the firefly</li>
+          <li><i class="dot dotExit"></i> Heart of the tree</li>
+          <li><i class="dot dotDew"></i> Moon dew (bonus)</li>
+          <li><i class="swatch swatchLit"></i> Explored path</li>
+          <li><i class="swatch swatchDark"></i> Unexplored path</li>
+        </ul>
+      </div>
+      <div id="buttons">
+        <button id="restartButton" type="button">↻ RESTART (R)</button>
+        <button id="soundButton" type="button">SOUND: ON</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="hintbar">
+    <span><b>WASD / ←↑↓→</b> move</span>
+    <span><b>Click</b> a neighbouring path</span>
+    <span><b>R</b> restart</span>
+    <span><b>ESC</b> pause</span>
+    <span id="hintRight">Fill the map · gather the dew · reach the heart</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

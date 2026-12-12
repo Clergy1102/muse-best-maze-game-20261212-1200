@@ -1,0 +1,86 @@
+/* THE LAST FIREFLY — night-forest layout, sized for a 1200x760 desktop stage. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 30% 0%, #12332a 0%, #081b17 55%, #05120f 100%);
+  color: #f4ebcb;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+#app { width: 1200px; height: 760px; padding: 14px 18px 10px; display: flex; flex-direction: column; }
+#topbar { height: 62px; display: flex; align-items: center; justify-content: space-between; }
+#brand { display: flex; align-items: center; gap: 14px; }
+#brandGlow {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle, #fff6c9 0%, #ffe58a 35%, rgba(255, 200, 87, .25) 70%, transparent 75%);
+  box-shadow: 0 0 26px 8px rgba(255, 213, 110, .45);
+}
+#brand h1 { font-size: 30px; letter-spacing: 4px; color: #ffe9a8; text-shadow: 0 0 18px rgba(255, 200, 87, .35); }
+#brand p { font-size: 14px; font-style: italic; color: #9bc7aa; letter-spacing: 1px; }
+#levelBadge {
+  background: #132d24; border: 1px solid #426a58; border-radius: 999px;
+  padding: 8px 18px; font-size: 15px; letter-spacing: 2px; color: #cfe8d4;
+}
+#levelBadge strong { color: #ffc857; font-size: 18px; }
+#stage { flex: 1; display: flex; gap: 16px; }
+#boardWrap { position: relative; }
+#gameCanvas {
+  display: block; border-radius: 14px; border: 2px solid #426a58;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55), inset 0 0 60px rgba(0, 0, 0, .35);
+  background: #0c241d; cursor: pointer;
+}
+#panel {
+  width: 318px; background: linear-gradient(180deg, #16352a, #10271f);
+  border: 1px solid #426a58; border-radius: 14px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.stat { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.statLabel { font-size: 13px; letter-spacing: 2px; color: #9bc7aa; }
+.stat strong { font-size: 30px; color: #fff3cf; font-variant-numeric: tabular-nums; }
+#mapBar { width: 100%; height: 12px; margin-top: 6px; background: #0a1f18; border: 1px solid #426a58; border-radius: 999px; overflow: hidden; }
+#mapFill { height: 100%; width: 0%; background: linear-gradient(90deg, #57b98a, #8acfa8, #ffe58a); transition: width .25s ease; }
+#goal { border-top: 1px solid #2c4f3f; padding-top: 12px; }
+#goal h3 { font-size: 13px; letter-spacing: 3px; color: #ffc857; margin-bottom: 8px; }
+#goal p { font-size: 15px; line-height: 1.45; color: #e6efdc; }
+#goal b { color: #ffc857; }
+#legend { list-style: none; margin-top: 12px; display: grid; gap: 7px; font-size: 14px; color: #cfe8d4; }
+#legend li { display: flex; align-items: center; gap: 10px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: none; }
+.dotPlayer { background: #ffe58a; box-shadow: 0 0 10px 3px rgba(255, 213, 110, .7); }
+.dotExit { background: #ffc857; box-shadow: 0 0 10px 3px rgba(255, 170, 60, .65); border-radius: 4px; }
+.dotDew { background: #9fe3ff; box-shadow: 0 0 8px 2px rgba(120, 210, 255, .6); }
+.swatch { width: 18px; height: 12px; border-radius: 3px; display: inline-block; flex: none; border: 1px solid #426a58; }
+.swatchLit { background: #8acfa8; }
+.swatchDark { background: #38564a; }
+#buttons { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+button {
+  font: inherit; font-weight: 700; letter-spacing: 1px; cursor: pointer;
+  background: #1d4634; color: #f4ebcb; border: 1px solid #57b98a; border-radius: 10px; padding: 11px 8px;
+}
+button:hover { background: #27604a; }
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 18, 13, .45); border-radius: 14px;
+}
+#overlay[hidden] { display: none; }
+#overlayCard {
+  text-align: center; background: rgba(13, 36, 27, .94); border: 2px solid #ffc857;
+  border-radius: 18px; padding: 30px 48px; box-shadow: 0 0 60px rgba(255, 200, 87, .35);
+}
+#overlayKicker { font-size: 12px; letter-spacing: 4px; color: #9bc7aa; }
+#overlayTitle { font-size: 42px; letter-spacing: 3px; color: #ffe9a8; margin: 8px 0 4px; }
+#stars { font-size: 40px; color: #ffc857; letter-spacing: 8px; text-shadow: 0 0 18px rgba(255, 200, 87, .6); }
+#overlayStats { font-size: 18px; line-height: 1.7; color: #e6efdc; margin: 10px 0 18px; }
+#overlayButton { background: #ffc857; color: #243b16; border-color: #ffe58a; font-size: 17px; padding: 13px 30px; }
+#overlayButton:hover { background: #ffd97a; }
+#pausedTag {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  background: rgba(13, 36, 27, .92); border: 1px solid #ffc857; color: #ffe9a8;
+  border-radius: 999px; padding: 8px 20px; font-size: 15px; letter-spacing: 1px;
+}
+#hintbar {
+  height: 38px; display: flex; align-items: center; gap: 28px;
+  font-size: 14px; color: #9bc7aa; letter-spacing: .5px;
+}
+#hintbar b { color: #f4ebcb; }
+#hintRight { margin-left: auto; font-style: italic; color: #cfe8d4; }
